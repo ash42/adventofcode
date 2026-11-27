@@ -1,7 +1,7 @@
 # adventofcode
 Several solutions to the annual Advent of Code (https://www.adventofcode.com).
 
-In the 2023 version a little tool (DailySetup.java) was added which downloads the input for the current day. This tool does follow the [automation guidelines]([https://www.reddit.com/r/adventofcode/wiki/faqs/automation) on the [/r/adventofcode]([https://www.reddit.com/r/adventofcode) community wiki. Specifically:
+In the 2023 version a little tool (DailySetup.java) was added which downloads the input for the current day. This tool follows the [automation guidelines]([https://www.reddit.com/r/adventofcode/wiki/faqs/automation) on the [/r/adventofcode]([https://www.reddit.com/r/adventofcode) community wiki. Specifically:
 
 - Outbound calls are throttled to every 5 minutes in downloadInput()
 - Once inputs are downloaded, they are cached locally (checked in inputExists())

@@ -121,7 +121,7 @@ public class DailySetup {
         BufferedReader in = null;
         HttpURLConnection con = null;
         try {
-            URI uri = new URI("https://adventofcode.com/2025/day/" + day + "/input");
+            URI uri = new URI("https://adventofcode.com/2026/day/" + day + "/input");
             URL url = uri.toURL();
 
             con = (HttpURLConnection) url.openConnection();

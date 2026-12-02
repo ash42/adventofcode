@@ -10,13 +10,13 @@ import nl.michielgraat.adventofcode2026.AocSolver;
 
 public class Day01 extends AocSolver {
 
-    protected Day01(String filename) {
+    protected Day01(final String filename) {
         super(filename);
     }
 
-    private long getProduct(final List<String> input, boolean highestFreqFirst) {
-        Map<String, Long> idToFrequency = input.stream().collect(Collectors.groupingBy(e -> e, Collectors.counting()));
-        Comparator<Long> comparator = highestFreqFirst ? Comparator.reverseOrder() : Comparator.naturalOrder();
+    private long getProduct(final List<String> input, final boolean highestFreqFirst) {
+        final Map<String, Long> idToFrequency = input.stream().collect(Collectors.groupingBy(e -> e, Collectors.counting()));
+        final Comparator<Long> comparator = highestFreqFirst ? Comparator.reverseOrder() : Comparator.naturalOrder();
         return idToFrequency.entrySet().stream().sorted(Map.Entry.comparingByValue(comparator)).limit(3).map(Entry::getKey).mapToLong(Long::parseLong).reduce(1L, (a,b) -> a * b);
     }
 
@@ -30,7 +30,7 @@ public class Day01 extends AocSolver {
         return String.valueOf(getProduct(input, true));
     }
     
-    public static void main(String... args) {
+    public static void main(final String... args) {
         new Day01("day01.txt");
     }
 }

@@ -17,13 +17,20 @@ public class Day02 extends AocSolver {
 
     private int getValue(final char w) {
         switch (w) {
-            case 'r': return 1;
-            case 'o': return 2;
-            case 'y': return 3;
-            case 'g': return 4;
-            case 'b': return 5;
-            case 'v': return 6;
-            default: throw new IllegalArgumentException("Unrecognized waypoint '" + w + "'");
+            case 'r':
+                return 1;
+            case 'o':
+                return 2;
+            case 'y':
+                return 3;
+            case 'g':
+                return 4;
+            case 'b':
+                return 5;
+            case 'v':
+                return 6;
+            default:
+                throw new IllegalArgumentException("Unrecognized waypoint '" + w + "'");
         }
     }
 
@@ -39,7 +46,7 @@ public class Day02 extends AocSolver {
         char current = 'r';
         for (final char next : waypoints) {
             totalDistance += calculateDistance(current, next);
-            current= next;
+            current = next;
         }
         return totalDistance;
     }
@@ -55,12 +62,12 @@ public class Day02 extends AocSolver {
 
         final List<Character> wayPoints = input.chars().mapToObj(c -> (char) c).collect(Collectors.toList());
         Collections.sort(wayPoints, Comparator.comparingInt(sortingMap::get));
-        
+
         return wayPoints.stream().map(Object::toString).collect(Collectors.joining()).toCharArray();
     }
 
     @Override
-    protected String runPart2(final List<String> input) {     
+    protected String runPart2(final List<String> input) {
         return String.valueOf(calculcateTotalDistance(sortWaypoints(input.get(0))));
     }
 
@@ -68,7 +75,7 @@ public class Day02 extends AocSolver {
     protected String runPart1(final List<String> input) {
         return String.valueOf(calculcateTotalDistance(input.get(0).toCharArray()));
     }
-    
+
     public static void main(final String... args) {
         new Day02("day02.txt");
     }

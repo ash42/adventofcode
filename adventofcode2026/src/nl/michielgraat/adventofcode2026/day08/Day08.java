@@ -52,7 +52,7 @@ public class Day08 extends AocSolver {
         // Find the step in which the current requested character is created.
         long step = findStep(seed, index);
 
-        // No count backwards until we are in the seed (step == 0)
+        // Now count backwards until we are in the seed (step == 0)
         while (step > 0) {
             // The length of the extended seed before step 'step'
             final long previousLength = seed.length() + step * (step - 1) / 2L;

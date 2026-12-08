@@ -6,16 +6,16 @@ import nl.michielgraat.adventofcode2026.AocSolver;
 
 public class Day08 extends AocSolver {
 
-    protected Day08(String filename) {
+    protected Day08(final String filename) {
         super(filename);
     }
 
-    private String findPassword(String seed, int start, int length) {
-        StringBuilder sb = new StringBuilder();
+    private String findPassword(final String seed, final int start, final int length) {
+        final StringBuilder sb = new StringBuilder();
         sb.append(seed);
         int step = 1;
         while (sb.length() < start + length) {
-            StringBuilder sb2 = new StringBuilder();
+            final StringBuilder sb2 = new StringBuilder();
             sb2.append(sb.substring(step - 1, step - 1 + step)).reverse();
             sb.append(sb2);
             step++;
@@ -23,11 +23,11 @@ public class Day08 extends AocSolver {
         return sb.substring(start - 1, start - 1 + length).toString();
     }
 
-    private long findStep(String seed, long start) {
+    private long findStep(final String seed, final long start) {
         // Length before step n is Ln = seed.length + (n*(n-1))/2
         // Length after step n is Ln + n = seed.length + (n*(n+1))/2
         // So do a binary search to find out which step generates the index of start
-        long indexToFind = start - 1;
+        final long indexToFind = start - 1;
         long low = 1;
         long high = 1;
         // First find the upper bound
@@ -36,8 +36,8 @@ public class Day08 extends AocSolver {
         }
 
         while (low < high) {
-            long mid = low + (high - low) / 2L;
-            long length = seed.length() + (mid * (mid + 1)) / 2L;
+            final long mid = low + (high - low) / 2L;
+            final long length = seed.length() + (mid * (mid + 1)) / 2L;
             if (length < indexToFind) {
                 low = mid + 1;
             } else {
@@ -48,14 +48,14 @@ public class Day08 extends AocSolver {
         return low;
     }
 
-    private char findCharacter(long index, String seed) {
+    private char findCharacter(long index, final String seed) {
         // Find the step in which the current requested character is created.
         long step = findStep(seed, index);
 
-        //No count backwards until we are in the seed (step == 0)
+        // No count backwards until we are in the seed (step == 0)
         while (step > 0) {
             // The length of the extended seed before step 'step'
-            long previousLength = seed.length() + step * (step - 1) / 2L;
+            final long previousLength = seed.length() + step * (step - 1) / 2L;
 
             if (index <= previousLength) {
                 // The character already existed before this step, so go a step back.
@@ -71,8 +71,8 @@ public class Day08 extends AocSolver {
         return seed.charAt((int) index - 1);
     }
 
-    private String findPassword(long startIdx, int passwordLength, String seed) {
-        StringBuilder result = new StringBuilder();
+    private String findPassword(final long startIdx, final int passwordLength, final String seed) {
+        final StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < passwordLength; i++) {
             result.append(findCharacter(startIdx + i, seed));
@@ -83,9 +83,9 @@ public class Day08 extends AocSolver {
 
     @Override
     protected String runPart2(final List<String> input) {
-        long start = 100000000000000L + Long.valueOf(input.get(1).split("start: ")[1]);
-        int length = Integer.valueOf(input.get(2).split("length: ")[1]);
-        String seed = input.get(0).split("Seed: ")[1];
+        final long start = 100000000000000L + Long.valueOf(input.get(1).split("start: ")[1]);
+        final int length = Integer.valueOf(input.get(2).split("length: ")[1]);
+        final String seed = input.get(0).split("Seed: ")[1];
         return findPassword(start, length, seed);
     }
 
@@ -95,7 +95,7 @@ public class Day08 extends AocSolver {
                 Integer.valueOf(input.get(2).split("length: ")[1]));
     }
 
-    public static void main(String... args) {
+    public static void main(final String... args) {
         new Day08("day08.txt");
     }
 }
